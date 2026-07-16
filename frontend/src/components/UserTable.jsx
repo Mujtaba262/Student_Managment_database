@@ -6,6 +6,14 @@ import API from "../services/api";
 function UserTable({ setSelectedUser, refresh, reloadUsers }) {
   const [users, setUsers] = useState([]);
 
+  // showAll = false  -> sirf 4 users dikhenge
+  // showAll = true   -> saare users dikhenge
+  const [showAll, setShowAll] = useState(false);
+
+  // Agar showAll false hai to array me se sirf pehle 4 users lo (slice),
+  // warna poora users array use karo
+  const visibleUsers = showAll ? users : users.slice(0, 4);
+
   useEffect(() => {
     getUsers();
   }, [refresh]);
@@ -74,7 +82,7 @@ function UserTable({ setSelectedUser, refresh, reloadUsers }) {
               </td>
             </tr>
           ) : (
-            users.map((user, index) => (
+            visibleUsers.map((user, index) => (
               <tr key={user._id}>
                 <td>{index + 1}</td>
 
@@ -107,6 +115,26 @@ function UserTable({ setSelectedUser, refresh, reloadUsers }) {
           )}
         </tbody>
       </table>
+
+      {/* Ye button sirf tab dikhega jab users 4 se zyada hon.
+          Click karne par showAll toggle hota hai:
+          - false se true  -> saare students dikhenge
+          - true se false   -> wapas sirf 4 students */}
+      {users.length > 4 && (
+        <div style={{ textAlign: "center", marginTop: "20px" }}>
+          <button
+            onClick={() => setShowAll(!showAll)}
+            style={{
+              background: "linear-gradient(135deg,#667eea,#764ba2)",
+              padding: "12px 30px",
+            }}
+          >
+            {showAll
+              ? "Show Less"
+              : `Show All Students (${users.length})`}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

@@ -12,6 +12,10 @@ function UserForm({
     password: "",
   });
 
+  // Password show/hide toggle ke liye state
+  // false = password chhupa hua (dots), true = password saaf dikhega
+  const [showPassword, setShowPassword] = useState(false);
+
   // Edit button click hone par form fill hoga
   useEffect(() => {
     if (selectedUser) {
@@ -104,15 +108,39 @@ function UserForm({
 
       
 
-      <input
-        type="password"
-        name="password"
-        placeholder="Enter Password"
-        value={formData.password}
-        onChange={handleChange}
-      />
+      {/* Password field ko ek wrapper div me daala hai (position:relative)
+          taake eye icon ko andar right side par rakh sakein */}
+      <div style={{ position: "relative" }}>
+        <input
+          // Agar showPassword true hai to type "text" (dikhega),
+          // warna "password" (dots me chhupa rahega)
+          type={showPassword ? "text" : "password"}
+          name="password"
+          placeholder="Enter Password"
+          value={formData.password}
+          onChange={handleChange}
+          style={{ paddingRight: "50px" }} // icon ke liye jagah
+        />
 
-      
+        {/* Eye icon — click karne par showPassword ko ulta (toggle) karta hai */}
+        <span
+          onClick={() => setShowPassword(!showPassword)}
+          title={showPassword ? "Hide Password" : "Show Password"}
+          style={{
+            position: "absolute",
+            right: "15px",
+            top: "50%",
+            transform: "translateY(-50%)",
+            cursor: "pointer",
+            fontSize: "18px",
+            userSelect: "none",
+          }}
+        >
+          {showPassword ? "🙈" : "👁️"}
+        </span>
+      </div>
+
+
 
       <button type="submit">
         {selectedUser ? "Update User" : "Register User"}
